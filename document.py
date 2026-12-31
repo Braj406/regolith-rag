@@ -23,14 +23,19 @@ def tokenize(text):
 def split_sentences(text):
     """Split text into a list of sentences.
 
+    Bullet points also count as separate sentences.
+
     Parameters:
         text: the string to split
 
     Returns:
         a list of sentences, each keeping its . ! or ?
     """
-    # Cut at the spaces that come right after a . ! or ?
-    return re.split(r"(?<=[.!?])\s+", text.strip())
+    # Cut at the spaces after a . ! or ?, but only if a new sentence seems to
+    # start there, and not after short forms like "Fig." or "et al."
+    end = r"(?<=[.!?])(?<!Fig\.)(?<!al\.)(?<!Dr\.)(?<!vs\.)(?<!No\.)(?<!e\.g\.)(?<!i\.e\.)"
+    start = r"(?=[A-Z0-9(\"\u201c\u2022])"
+    return re.split(end + r"\s+" + start + r"|\s+(?=\u2022)", text.strip())
 
 
 def word_freq(line):
