@@ -96,7 +96,7 @@ def hybrid_search(documents, vectors, query, k=60):
     results = [(scores[key], *items[key]) for key in scores]
     return sorted(results, key=lambda item: item[0], reverse=True)
 
-def rerank_search(documents, vectors, query, candidates=10):
+def rerank_search(documents, vectors, query, candidates=20):
     """Let a second AI model pick the best chunks from both searches.
 
     Parameters:
